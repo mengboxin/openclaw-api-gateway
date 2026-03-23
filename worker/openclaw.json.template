@@ -1,0 +1,64 @@
+{
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "general": {
+        "baseUrl": "${NEARAI_API_URL}",
+        "apiKey": "${NEARAI_API_KEY}",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "${NEARAI_MODEL}",
+            "name": "${NEARAI_MODEL}"
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "general/${NEARAI_MODEL}"
+      },
+      "models": {
+        "general/${NEARAI_MODEL}": {}
+      },
+      "workspace": "/home/agent/openclaw",
+      "contextTokens": 115200,
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      },
+      "bootstrapMaxChars": 48000,
+      "blockStreamingDefault": "on",
+      "blockStreamingBreak": "text_end",
+      "blockStreamingChunk": { "minChars": 200, "maxChars": 600 },
+      "blockStreamingCoalesce": { "idleMs": 150 },
+      "humanDelay": { "mode": "natural" },
+      "typingMode": "thinking"
+    }
+  },
+  "update": {
+    "checkOnStart": false
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "bind": "${OPENCLAW_GATEWAY_BIND}",
+    "port": 18789,
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        },
+        "responses": {
+          "enabled": true
+        }
+      }
+    }
+  }
+}

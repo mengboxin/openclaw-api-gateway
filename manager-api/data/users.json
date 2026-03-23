@@ -1,0 +1,20 @@
+{
+  "testuser": {
+    "port": 19001,
+    "gateway_token": "1d402d261145207a40f03d2cc0cf72681cc427ddb0533770c30734667d4fd865",
+    "base_url": "https://api.example.com/v1",
+    "model": "qwen3-max",
+    "data_path": null,
+    "robot_config": {
+      "telegram_token": null,
+      "feishu_app_id": null,
+      "feishu_app_secret": null,
+      "dingtalk_app_key": null,
+      "dingtalk_app_secret": null,
+      "wecom_corp_id": null,
+      "wecom_agent_id": null,
+      "wecom_app_secret": null,
+      "qq_bot_token": null
+    }
+  }
+}
